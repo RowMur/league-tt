@@ -1,4 +1,4 @@
-import { fetchTenants } from "@/modules/data/data";
+import { fetchTenants } from "@/modules/data/requests";
 import Link from "next/link";
 
 const Home = async () => {

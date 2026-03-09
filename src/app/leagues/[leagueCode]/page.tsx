@@ -1,4 +1,7 @@
-import { fetchPublishedStandings, fetchTenants } from "@/modules/data/data";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { fetchPublishedStandings } from "@/modules/data/requests";
+import { getTenantByLeagueCode } from "@/modules/data/tenantByLeagueCode";
+import { kebabCase } from "@/utils/kebabCase";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -13,9 +16,7 @@ type Props = {
 const LeaguePage = async (props: Props) => {
   const { leagueCode } = await props.params;
 
-  const tenants = await fetchTenants();
-  const tenant = tenants.find((t) => t.code === leagueCode);
-
+  const tenant = await getTenantByLeagueCode(leagueCode);
   if (!tenant) {
     return notFound();
   }
@@ -25,10 +26,17 @@ const LeaguePage = async (props: Props) => {
   return (
     <main>
       <h1>{tenant.name}</h1>
-      <div className="breadcrumb">
-        <Link href="/">All Leagues</Link>
-        <span>&gt; {tenant.name}</span>
-      </div>
+      <Breadcrumb
+        crumbs={[
+          {
+            label: "All Leagues",
+            href: "/",
+          },
+          {
+            label: tenant.name,
+          },
+        ]}
+      />
 
       {standings.length > 0 ? (
         standings.map((division) => (
@@ -50,7 +58,13 @@ const LeaguePage = async (props: Props) => {
                 {division.standings.map((team, index) => (
                   <tr key={team.entrantId}>
                     <td className="align-left">{index + 1}</td>
-                    <td className="align-left">{team.name}</td>
+                    <td className="align-left">
+                      <Link
+                        href={`/leagues/${tenant.code}/competitions/${kebabCase(division.competition)}/teams/${kebabCase(team.name)}`}
+                      >
+                        {team.name}
+                      </Link>
+                    </td>
                     <td className="align-right">{team.played}</td>
                     <td className="align-right">{team.won}</td>
                     <td className="align-right">{team.drawn}</td>
