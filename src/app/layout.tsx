@@ -13,8 +13,8 @@ const robotoMono = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Local League Table Tennis",
-  description: "A local league table tennis app",
+  title: "League Table Tennis",
+  description: "An alternative app to view table tennis leagues",
 };
 
 export default function RootLayout({
