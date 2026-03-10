@@ -100,3 +100,11 @@ h6 {
     display: block;
   }
 }
+
+.win {
+  color: green;
+}
+
+.loss {
+  color: red;
+}

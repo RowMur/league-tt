@@ -111,7 +111,9 @@ const TeamPage = async (props: Props) => {
                 </span>
                 <span className="mobile-only">{result.home ? "H" : "A"}</span>
               </td>
-              <td className="align-right">
+              <td
+                className={`align-right ${result.for > result.against ? "win" : result.against > result.for ? "loss" : ""}`}
+              >
                 {result.for}-{result.against}
               </td>
               <td className="align-right mobile-hidden">{result.potm}</td>
