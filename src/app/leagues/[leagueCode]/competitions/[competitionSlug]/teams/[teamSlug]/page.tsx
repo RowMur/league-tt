@@ -1,13 +1,11 @@
+import { PlayersTable } from "@/app/leagues/[leagueCode]/competitions/[competitionSlug]/teams/[teamSlug]/_components/PlayersTable";
+import { ResultsTable } from "@/app/leagues/[leagueCode]/competitions/[competitionSlug]/teams/[teamSlug]/_components/ResultsTable";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import {
-  fetchPublishedStandings,
-  fetchTeamStats,
-} from "@/modules/data/requests";
+import { fetchPublishedStandings } from "@/modules/data/requests";
 import { getTenantByLeagueCode } from "@/modules/data/tenantByLeagueCode";
 import { kebabCase } from "@/utils/kebabCase";
-import { teamLink } from "@/utils/teamLink";
 import { notFound } from "next/dist/client/components/navigation";
-import Link from "next/link";
+import { Suspense } from "react";
 
 type Params = {
   leagueCode: string;
@@ -33,15 +31,9 @@ const TeamPage = async (props: Props) => {
   }
   const { division, team } = teamData;
 
-  const teamStats = await fetchTeamStats(
-    tenant.host,
-    division.competitionId,
-    team.teamId,
-  );
-
   return (
     <main>
-      <h1>{teamStats.name}</h1>
+      <h1>{team.name}</h1>
       <Breadcrumb
         crumbs={[
           {
@@ -59,78 +51,14 @@ const TeamPage = async (props: Props) => {
       />
 
       <h2>Players</h2>
-      <table>
-        <thead>
-          <tr>
-            <th className="align-left">Name</th>
-            <th className="align-right mobile-hidden">Played</th>
-            <th className="align-right mobile-hidden">Won</th>
-            <th className="align-right mobile-only">W/L</th>
-            <th className="align-right">POTM</th>
-            <th className="align-right">Average</th>
-          </tr>
-        </thead>
-        <tbody>
-          {teamStats.players.map((player) => (
-            <tr key={player.id}>
-              <td className="align-left">{player.name}</td>
-              <td className="align-right mobile-hidden">{player.played}</td>
-              <td className="align-right mobile-hidden">{player.won}</td>
-              <td className="align-right mobile-only">
-                {player.won}/{player.played - player.won}
-              </td>
-              <td className="align-right">{player.potm}</td>
-              <td className="align-right">{player.average.toFixed(2)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <Suspense fallback={<p>Loading players...</p>}>
+        <PlayersTable tenant={tenant} division={division} team={team} />
+      </Suspense>
 
       <h2>Results</h2>
-      <table>
-        <thead>
-          <tr>
-            <th className="align-left">Date</th>
-            <th className="align-left">Opponent</th>
-            <th className="align-right">
-              <span className="mobile-hidden">Home/Away</span>
-              <span className="mobile-only">H/A</span>
-            </th>
-            <th className="align-right">Score</th>
-            <th className="align-right mobile-hidden">POTM</th>
-          </tr>
-        </thead>
-        <tbody>
-          {teamStats.results.map((result) => (
-            <tr key={result.date}>
-              <td className="align-left">
-                {new Date(result.date).toLocaleDateString()}
-              </td>
-              <td className="align-left">
-                <Link
-                  href={teamLink(tenant, division, {
-                    name: result.versus.value,
-                  })}
-                >
-                  {result.versus.value}
-                </Link>
-              </td>
-              <td className="align-right">
-                <span className="mobile-hidden">
-                  {result.home ? "Home" : "Away"}
-                </span>
-                <span className="mobile-only">{result.home ? "H" : "A"}</span>
-              </td>
-              <td
-                className={`align-right ${result.for > result.against ? "win" : result.against > result.for ? "loss" : ""}`}
-              >
-                {result.for}-{result.against}
-              </td>
-              <td className="align-right mobile-hidden">{result.potm}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <Suspense fallback={<p>Loading results...</p>}>
+        <ResultsTable tenant={tenant} division={division} team={team} />
+      </Suspense>
     </main>
   );
 };
