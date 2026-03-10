@@ -73,9 +73,7 @@ export const fetchTeamStats = async (
   competitionId: number,
   teamId: number,
 ) => {
-  console.log("Fetching team stats", { leagueHost, competitionId, teamId });
   const url = `${API_BASE_URL}/competitions/${competitionId}/team/${teamId}/stats`;
-  console.log("Constructed URL", { url });
   const response = await fetch(url, {
     headers: {
       Tenant: leagueHost,
