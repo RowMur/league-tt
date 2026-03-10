@@ -61,8 +61,9 @@ const TeamPage = async (props: Props) => {
         <thead>
           <tr>
             <th className="align-left">Name</th>
-            <th className="align-right">Played</th>
-            <th className="align-right">Won</th>
+            <th className="align-right mobile-hidden">Played</th>
+            <th className="align-right mobile-hidden">Won</th>
+            <th className="align-right mobile-only">W/L</th>
             <th className="align-right">POTM</th>
             <th className="align-right">Average</th>
           </tr>
@@ -71,8 +72,11 @@ const TeamPage = async (props: Props) => {
           {teamStats.players.map((player) => (
             <tr key={player.id}>
               <td className="align-left">{player.name}</td>
-              <td className="align-right">{player.played}</td>
-              <td className="align-right">{player.won}</td>
+              <td className="align-right mobile-hidden">{player.played}</td>
+              <td className="align-right mobile-hidden">{player.won}</td>
+              <td className="align-right mobile-only">
+                {player.won}/{player.played - player.won}
+              </td>
               <td className="align-right">{player.potm}</td>
               <td className="align-right">{player.average.toFixed(2)}</td>
             </tr>
@@ -86,10 +90,12 @@ const TeamPage = async (props: Props) => {
           <tr>
             <th className="align-left">Date</th>
             <th className="align-left">Opponent</th>
-            <th className="align-right">For</th>
-            <th className="align-right">Against</th>
-            <th className="align-right">Home/Away</th>
-            <th className="align-right">POTM</th>
+            <th className="align-right">
+              <span className="mobile-hidden">Home/Away</span>
+              <span className="mobile-only">H/A</span>
+            </th>
+            <th className="align-right">Score</th>
+            <th className="align-right mobile-hidden">POTM</th>
           </tr>
         </thead>
         <tbody>
@@ -99,10 +105,16 @@ const TeamPage = async (props: Props) => {
                 {new Date(result.date).toLocaleDateString()}
               </td>
               <td className="align-left">{result.versus.value}</td>
-              <td className="align-right">{result.for}</td>
-              <td className="align-right">{result.against}</td>
-              <td className="align-right">{result.home ? "Home" : "Away"}</td>
-              <td className="align-right">{result.potm}</td>
+              <td className="align-right">
+                <span className="mobile-hidden">
+                  {result.home ? "Home" : "Away"}
+                </span>
+                <span className="mobile-only">{result.home ? "H" : "A"}</span>
+              </td>
+              <td className="align-right">
+                {result.for}-{result.against}
+              </td>
+              <td className="align-right mobile-hidden">{result.potm}</td>
             </tr>
           ))}
         </tbody>

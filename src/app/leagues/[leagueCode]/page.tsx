@@ -47,10 +47,11 @@ const LeaguePage = async (props: Props) => {
                 <tr>
                   <th className="align-left">#</th>
                   <th className="align-left">Name</th>
-                  <th className="align-right">Played</th>
-                  <th className="align-right">Won</th>
-                  <th className="align-right">Drawn</th>
-                  <th className="align-right">Lost</th>
+                  <th className="align-right mobile-hidden">Played</th>
+                  <th className="align-right mobile-hidden">Won</th>
+                  <th className="align-right mobile-hidden">Drawn</th>
+                  <th className="align-right mobile-hidden">Lost</th>
+                  <th className="align-right mobile-only">W/D/L</th>
                   <th className="align-right">Points</th>
                 </tr>
               </thead>
@@ -65,10 +66,13 @@ const LeaguePage = async (props: Props) => {
                         {team.name}
                       </Link>
                     </td>
-                    <td className="align-right">{team.played}</td>
-                    <td className="align-right">{team.won}</td>
-                    <td className="align-right">{team.drawn}</td>
-                    <td className="align-right">{team.lost}</td>
+                    <td className="align-right mobile-hidden">{team.played}</td>
+                    <td className="align-right mobile-hidden">{team.won}</td>
+                    <td className="align-right mobile-hidden">{team.drawn}</td>
+                    <td className="align-right mobile-hidden">{team.lost}</td>
+                    <td className="align-right mobile-only">
+                      {team.won}/{team.drawn}/{team.lost}
+                    </td>
                     <td className="align-right">{team.points}</td>
                   </tr>
                 ))}

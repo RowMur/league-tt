@@ -15,7 +15,7 @@ export const Breadcrumb = (props: Props) => {
       {props.crumbs.map((crumb, index) => {
         const isLast = index === props.crumbs.length - 1;
         return (
-          <span key={index}>
+          <span key={index} className="crumb">
             {crumb.href && !isLast ? (
               <Link href={crumb.href}>{crumb.label}</Link>
             ) : (
