@@ -5,7 +5,9 @@ import {
 } from "@/modules/data/requests";
 import { getTenantByLeagueCode } from "@/modules/data/tenantByLeagueCode";
 import { kebabCase } from "@/utils/kebabCase";
+import { teamLink } from "@/utils/teamLink";
 import { notFound } from "next/dist/client/components/navigation";
+import Link from "next/link";
 
 type Params = {
   leagueCode: string;
@@ -104,7 +106,15 @@ const TeamPage = async (props: Props) => {
               <td className="align-left">
                 {new Date(result.date).toLocaleDateString()}
               </td>
-              <td className="align-left">{result.versus.value}</td>
+              <td className="align-left">
+                <Link
+                  href={teamLink(tenant, division, {
+                    name: result.versus.value,
+                  })}
+                >
+                  {result.versus.value}
+                </Link>
+              </td>
               <td className="align-right">
                 <span className="mobile-hidden">
                   {result.home ? "Home" : "Away"}

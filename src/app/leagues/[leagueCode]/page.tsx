@@ -1,7 +1,7 @@
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { fetchPublishedStandings } from "@/modules/data/requests";
 import { getTenantByLeagueCode } from "@/modules/data/tenantByLeagueCode";
-import { kebabCase } from "@/utils/kebabCase";
+import { teamLink } from "@/utils/teamLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -60,9 +60,7 @@ const LeaguePage = async (props: Props) => {
                   <tr key={team.entrantId}>
                     <td className="align-left">{index + 1}</td>
                     <td className="align-left">
-                      <Link
-                        href={`/leagues/${tenant.code}/competitions/${kebabCase(division.competition)}/teams/${kebabCase(team.name)}`}
-                      >
+                      <Link href={teamLink(tenant, division, team)}>
                         {team.name}
                       </Link>
                     </td>
