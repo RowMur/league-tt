@@ -1,8 +1,8 @@
 "use client";
 
 import {
-  addRecentlyVisited,
   RecentlyVisitedItem,
+  recentlyVisitedStore,
 } from "@/modules/recentlyVisited/storage";
 import { useEffect } from "react";
 
@@ -12,7 +12,7 @@ type Props = {
 
 export const RecentlyVisitedTracker = ({ item }: Props) => {
   useEffect(() => {
-    addRecentlyVisited(item);
+    recentlyVisitedStore.add(item);
   }, [item]);
 
   return null;

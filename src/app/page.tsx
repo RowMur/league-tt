@@ -6,7 +6,7 @@ const Home = async () => {
   const tenants = await fetchTenants();
   return (
     <main>
-      <h1>Local League Table Tennis</h1>
+      <h1>League Table Tennis</h1>
       <RecentlyVisitedSection />
       <h2>Leagues</h2>
       <LeaguesSection tenants={tenants} />
