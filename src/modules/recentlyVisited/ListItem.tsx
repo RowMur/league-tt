@@ -9,7 +9,7 @@ import { memo } from "react";
 
 const ListItemImpl = (item: RecentlyVisitedItem) => {
   return (
-    <li className="recently-visited-item">
+    <li className="flex items-center gap-2">
       <button onClick={() => recentlyVisitedStore.remove(item.link)}>X</button>
       <Link href={item.link}>{item.display}</Link>
     </li>

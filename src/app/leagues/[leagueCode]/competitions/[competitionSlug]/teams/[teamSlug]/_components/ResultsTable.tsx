@@ -22,21 +22,21 @@ export const ResultsTable = async (props: Props) => {
     <table>
       <thead>
         <tr>
-          <th className="align-left">Date</th>
-          <th className="align-left">Opponent</th>
-          <th className="align-right">
-            <span className="mobile-hidden">Home/Away</span>
-            <span className="mobile-only">H/A</span>
+          <th className="text-left">Date</th>
+          <th className="text-left">Opponent</th>
+          <th className="text-right">
+            <span className="hidden sm:block">Home/Away</span>
+            <span className="block sm:hidden">H/A</span>
           </th>
-          <th className="align-right">Score</th>
-          <th className="align-right mobile-hidden">POTM</th>
+          <th className="text-right">Score</th>
+          <th className="text-right hidden sm:table-cell">POTM</th>
         </tr>
       </thead>
       <tbody>
         {teamStats.results.map((result) => (
           <tr key={result.date}>
-            <td className="align-left">{displayDate(result.date)}</td>
-            <td className="align-left">
+            <td className="text-left">{displayDate(result.date)}</td>
+            <td className="text-left">
               <Link
                 href={teamLink(tenant, division, {
                   name: result.versus.value,
@@ -45,18 +45,18 @@ export const ResultsTable = async (props: Props) => {
                 {result.versus.value}
               </Link>
             </td>
-            <td className="align-right">
-              <span className="mobile-hidden">
+            <td className="text-right">
+              <span className="hidden sm:block">
                 {result.home ? "Home" : "Away"}
               </span>
-              <span className="mobile-only">{result.home ? "H" : "A"}</span>
+              <span className="block sm:hidden">{result.home ? "H" : "A"}</span>
             </td>
             <td
-              className={`align-right ${result.for > result.against ? "win" : result.against > result.for ? "loss" : ""}`}
+              className={`text-right ${result.for > result.against ? "win" : result.against > result.for ? "loss" : ""}`}
             >
               {result.for}-{result.against}
             </td>
-            <td className="align-right mobile-hidden">{result.potm}</td>
+            <td className="text-right hidden sm:table-cell">{result.potm}</td>
           </tr>
         ))}
       </tbody>

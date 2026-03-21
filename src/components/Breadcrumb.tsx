@@ -11,7 +11,7 @@ type Props = {
 
 export const Breadcrumb = (props: Props) => {
   return (
-    <div className="breadcrumb">
+    <div className="flex gap-2 text-sm mb-8 flex-wrap">
       {props.crumbs.map((crumb, index) => {
         const isLast = index === props.crumbs.length - 1;
         return (

@@ -84,20 +84,20 @@ const PlayerPage = async (props: Props) => {
           <table>
             <thead>
               <tr>
-                <th className="align-left">Date</th>
-                <th className="align-left">Opponent</th>
-                <th className="align-left">Team</th>
-                <th className="align-left">Sets</th>
-                <th className="align-right">Score</th>
+                <th className="text-left">Date</th>
+                <th className="text-left">Opponent</th>
+                <th className="text-left">Team</th>
+                <th className="text-left">Sets</th>
+                <th className="text-right">Score</th>
               </tr>
             </thead>
             <tbody>
               {results.map((result) => (
                 <tr key={result.setId}>
-                  <td className="align-left">{displayDate(result.date)}</td>
-                  <td className="align-left">{result.opponent.value}</td>
-                  <td className="align-left">{result.versus.value}</td>
-                  <td className="sets">
+                  <td className="text-left">{displayDate(result.date)}</td>
+                  <td className="text-left">{result.opponent.value}</td>
+                  <td className="text-left">{result.versus.value}</td>
+                  <td className="flex gap-4">
                     {result.games.map((game, index) => (
                       <SetDisplay
                         set={game}
@@ -110,7 +110,7 @@ const PlayerPage = async (props: Props) => {
                     ))}
                   </td>
                   <td
-                    className={`align-right ${result.for > result.against ? "win" : result.against > result.for ? "loss" : ""}`}
+                    className={`text-right ${result.for > result.against ? "win" : result.against > result.for ? "loss" : ""}`}
                   >
                     {result.for} - {result.against}
                   </td>

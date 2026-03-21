@@ -19,33 +19,41 @@ export const Standings = (props: Props) => {
             <table>
               <thead>
                 <tr>
-                  <th className="align-left">#</th>
-                  <th className="align-left">Name</th>
-                  <th className="align-right mobile-hidden">Played</th>
-                  <th className="align-right mobile-hidden">Won</th>
-                  <th className="align-right mobile-hidden">Drawn</th>
-                  <th className="align-right mobile-hidden">Lost</th>
-                  <th className="align-right mobile-only">W/D/L</th>
-                  <th className="align-right">Points</th>
+                  <th className="text-left">#</th>
+                  <th className="text-left">Name</th>
+                  <th className="text-right hidden sm:table-cell">Played</th>
+                  <th className="text-right hidden sm:table-cell">Won</th>
+                  <th className="text-right hidden sm:table-cell">Drawn</th>
+                  <th className="text-right hidden sm:table-cell">Lost</th>
+                  <th className="text-right table-cell sm:hidden">W/D/L</th>
+                  <th className="text-right">Points</th>
                 </tr>
               </thead>
               <tbody>
                 {division.standings.map((team, index) => (
                   <tr key={team.entrantId}>
-                    <td className="align-left">{index + 1}</td>
-                    <td className="align-left">
+                    <td className="text-left">{index + 1}</td>
+                    <td className="text-left">
                       <Link href={teamLink(props.tenant, division, team)}>
                         {team.name}
                       </Link>
                     </td>
-                    <td className="align-right mobile-hidden">{team.played}</td>
-                    <td className="align-right mobile-hidden">{team.won}</td>
-                    <td className="align-right mobile-hidden">{team.drawn}</td>
-                    <td className="align-right mobile-hidden">{team.lost}</td>
-                    <td className="align-right mobile-only">
+                    <td className="text-right hidden sm:table-cell">
+                      {team.played}
+                    </td>
+                    <td className="text-right hidden sm:table-cell">
+                      {team.won}
+                    </td>
+                    <td className="text-right hidden sm:table-cell">
+                      {team.drawn}
+                    </td>
+                    <td className="text-right hidden sm:table-cell">
+                      {team.lost}
+                    </td>
+                    <td className="text-right table-cell sm:hidden">
                       {team.won}/{team.drawn}/{team.lost}
                     </td>
-                    <td className="align-right">{team.points}</td>
+                    <td className="text-right">{team.points}</td>
                   </tr>
                 ))}
               </tbody>
