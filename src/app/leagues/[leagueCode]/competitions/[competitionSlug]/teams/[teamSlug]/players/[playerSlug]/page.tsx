@@ -32,20 +32,11 @@ const PlayerPage = async (props: Props) => {
     teamData.team.teamId,
   );
 
-  console.log("Team stats", teamStats);
-  console.log("Looking for player slug", playerSlug);
-
   const player = teamStats.players.find((p) => getPlayerSlug(p) === playerSlug);
   if (!player) {
     return notFound();
   }
 
-  console.log(
-    "fetching with",
-    teamData.tenant.host,
-    teamData.team.entrantId,
-    player.id,
-  );
   const playerStats = await fetchPlayerStats(
     teamData.tenant.host,
     teamData.division.competitionId,
