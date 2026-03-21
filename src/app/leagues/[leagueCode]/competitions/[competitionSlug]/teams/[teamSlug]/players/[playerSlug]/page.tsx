@@ -1,9 +1,9 @@
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { DateDisplay } from "@/components/Date";
 import { SetDisplay } from "@/components/Set";
 import { fetchPlayerStats, fetchTeamStats } from "@/modules/data/requests";
 import { getTeamBySlug } from "@/modules/data/teamBySlug";
 import { RecentlyVisitedTracker } from "@/modules/recentlyVisited/RecentlyVisitedTracker";
-import { displayDate } from "@/utils/displayDate";
 import { getPlayerSlug, playerLink, teamLink } from "@/utils/urls";
 import { notFound } from "next/navigation";
 
@@ -86,18 +86,22 @@ const PlayerPage = async (props: Props) => {
               <tr>
                 <th className="text-left">Date</th>
                 <th className="text-left">Opponent</th>
-                <th className="text-left">Team</th>
-                <th className="text-left">Sets</th>
+                <th className="text-left hidden sm:table-cell">Team</th>
+                <th className="text-left hidden lg:table-cell">Sets</th>
                 <th className="text-right">Score</th>
               </tr>
             </thead>
             <tbody>
               {results.map((result) => (
                 <tr key={result.setId}>
-                  <td className="text-left">{displayDate(result.date)}</td>
+                  <td className="text-left">
+                    <DateDisplay date={result.date} />
+                  </td>
                   <td className="text-left">{result.opponent.value}</td>
-                  <td className="text-left">{result.versus.value}</td>
-                  <td className="flex gap-4">
+                  <td className="text-left hidden sm:table-cell">
+                    {result.versus.value}
+                  </td>
+                  <td className="gap-4 hidden lg:flex">
                     {result.games.map((game, index) => (
                       <SetDisplay
                         set={game}
@@ -110,7 +114,7 @@ const PlayerPage = async (props: Props) => {
                     ))}
                   </td>
                   <td
-                    className={`text-right ${result.for > result.against ? "win" : result.against > result.for ? "loss" : ""}`}
+                    className={`text-right text-nowrap ${result.for > result.against ? "win" : result.against > result.for ? "loss" : ""}`}
                   >
                     {result.for} - {result.against}
                   </td>

@@ -1,6 +1,6 @@
+import { DateDisplay } from "@/components/Date";
 import { fetchTeamStats } from "@/modules/data/requests";
 import { Division, Standing, Tenant } from "@/modules/data/types";
-import { displayDate } from "@/utils/displayDate";
 import { teamLink } from "@/utils/urls";
 import Link from "next/link";
 
@@ -35,7 +35,9 @@ export const ResultsTable = async (props: Props) => {
       <tbody>
         {teamStats.results.map((result) => (
           <tr key={result.date}>
-            <td className="text-left">{displayDate(result.date)}</td>
+            <td className="text-left">
+              <DateDisplay date={result.date} />
+            </td>
             <td className="text-left">
               <Link
                 href={teamLink(tenant, division, {
