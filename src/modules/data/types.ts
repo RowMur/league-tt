@@ -38,3 +38,19 @@ export type Division = {
   competition: string;
   standings: Standing[];
 };
+
+export type KeyValuePair = {
+  key: number;
+  value: string;
+};
+
+export type Ranking = {
+  position: number;
+  score: number;
+  category: string;
+};
+
+export type Set = {
+  for: number;
+  against: number;
+};

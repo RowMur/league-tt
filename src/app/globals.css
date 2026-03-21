@@ -55,6 +55,7 @@ tr:nth-child(even) {
 }
 
 td {
+  padding: 0.5rem 0;
   font-family: var(--font-roboto-mono);
 }
 
@@ -118,4 +119,14 @@ ul {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.sets {
+  display: flex;
+  gap: 1rem;
+}
+
+.set {
+  display: inline-block;
+  min-width: 7ch;
 }

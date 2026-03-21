@@ -1,5 +1,7 @@
 import { fetchTeamStats } from "@/modules/data/requests";
 import { Division, Standing, Tenant } from "@/modules/data/types";
+import { playerLink } from "@/utils/urls";
+import Link from "next/link";
 
 type Props = {
   tenant: Tenant;
@@ -30,7 +32,11 @@ export const PlayersTable = async (props: Props) => {
       <tbody>
         {teamStats.players.map((player) => (
           <tr key={player.id}>
-            <td className="align-left">{player.name}</td>
+            <td className="align-left">
+              <Link href={playerLink(tenant, division, team, player)}>
+                {player.name}
+              </Link>
+            </td>
             <td className="align-right mobile-hidden">{player.played}</td>
             <td className="align-right mobile-hidden">{player.won}</td>
             <td className="align-right mobile-only">

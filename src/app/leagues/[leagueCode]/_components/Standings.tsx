@@ -1,5 +1,5 @@
 import { Division, Tenant } from "@/modules/data/types";
-import { teamLink } from "@/utils/teamLink";
+import { teamLink } from "@/utils/urls";
 import Link from "next/link";
 import { use } from "react";
 

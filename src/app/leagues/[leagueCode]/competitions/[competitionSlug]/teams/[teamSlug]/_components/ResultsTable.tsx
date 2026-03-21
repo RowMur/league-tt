@@ -1,6 +1,7 @@
 import { fetchTeamStats } from "@/modules/data/requests";
 import { Division, Standing, Tenant } from "@/modules/data/types";
-import { teamLink } from "@/utils/teamLink";
+import { displayDate } from "@/utils/displayDate";
+import { teamLink } from "@/utils/urls";
 import Link from "next/link";
 
 type Props = {
@@ -34,9 +35,7 @@ export const ResultsTable = async (props: Props) => {
       <tbody>
         {teamStats.results.map((result) => (
           <tr key={result.date}>
-            <td className="align-left">
-              {new Date(result.date).toLocaleDateString()}
-            </td>
+            <td className="align-left">{displayDate(result.date)}</td>
             <td className="align-left">
               <Link
                 href={teamLink(tenant, division, {

@@ -1,11 +1,9 @@
 import { PlayersTable } from "@/app/leagues/[leagueCode]/competitions/[competitionSlug]/teams/[teamSlug]/_components/PlayersTable";
 import { ResultsTable } from "@/app/leagues/[leagueCode]/competitions/[competitionSlug]/teams/[teamSlug]/_components/ResultsTable";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { fetchPublishedStandings } from "@/modules/data/requests";
-import { getTenantByLeagueCode } from "@/modules/data/tenantByLeagueCode";
+import { getTeamBySlug } from "@/modules/data/teamBySlug";
 import { RecentlyVisitedTracker } from "@/modules/recentlyVisited/RecentlyVisitedTracker";
-import { kebabCase } from "@/utils/kebabCase";
-import { teamLink } from "@/utils/teamLink";
+import { teamLink } from "@/utils/urls";
 import { notFound } from "next/dist/client/components/navigation";
 import { Suspense } from "react";
 
@@ -21,17 +19,11 @@ type Props = {
 
 const TeamPage = async (props: Props) => {
   const { leagueCode, teamSlug, competitionSlug } = await props.params;
-  const tenant = await getTenantByLeagueCode(leagueCode);
-  if (!tenant) {
-    return notFound();
-  }
-
-  const standings = await fetchPublishedStandings(tenant.host);
-  const teamData = findTeam(competitionSlug, teamSlug, standings);
+  const teamData = await getTeamBySlug(leagueCode, competitionSlug, teamSlug);
   if (!teamData) {
     return notFound();
   }
-  const { division, team } = teamData;
+  const { division, team, tenant } = teamData;
 
   return (
     <>
@@ -71,27 +63,6 @@ const TeamPage = async (props: Props) => {
       </main>
     </>
   );
-};
-
-const findTeam = (
-  competition: string,
-  team: string,
-  standings: Awaited<ReturnType<typeof fetchPublishedStandings>>,
-) => {
-  for (const division of standings) {
-    if (kebabCase(division.competition) !== competition) {
-      continue;
-    }
-
-    for (const standing of division.standings) {
-      if (kebabCase(standing.name) === team) {
-        return {
-          division,
-          team: standing,
-        };
-      }
-    }
-  }
 };
 
 export default TeamPage;

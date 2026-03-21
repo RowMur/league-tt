@@ -1,4 +1,10 @@
-import { Division, Tenant } from "@/modules/data/types";
+import {
+  Division,
+  KeyValuePair,
+  Ranking,
+  Set,
+  Tenant,
+} from "@/modules/data/types";
 import { timesInSeconds } from "@/utils/times";
 
 const API_BASE_URL = "https://ttleagues-api.azurewebsites.net/api";
@@ -44,10 +50,7 @@ type TeamStatsResponse = {
     date: string;
     for: number;
     against: number;
-    versus: {
-      key: number;
-      value: string;
-    };
+    versus: KeyValuePair;
     home: boolean;
     potm: string;
   }[];
@@ -83,5 +86,60 @@ export const fetchTeamStats = async (
     },
   });
   const data = (await response.json()) as TeamStatsResponse;
+  return data;
+};
+
+type PlayerStatsResponse = {
+  id: string;
+  team: KeyValuePair;
+  results: {
+    team: KeyValuePair;
+    results: {
+      date: string;
+      /**
+       * 1 = win, 2 = loss
+       */
+      type: number;
+      opponent: KeyValuePair;
+      games: Set[];
+      team: KeyValuePair;
+      setId: number;
+      for: number;
+      against: number;
+      versus: KeyValuePair;
+      matchId: number;
+      divisionId: number;
+      competitionId: number;
+      /**
+       * Rank gain/loss
+       */
+      score: number;
+      rank: number;
+    }[];
+  }[];
+  average: {
+    played: number;
+    won: number;
+  };
+  name: string;
+  localRanking: Ranking;
+  rankings: Ranking[];
+};
+
+export const fetchPlayerStats = async (
+  leagueHost: string,
+  competitionId: number,
+  playerId: string,
+) => {
+  const url = `${API_BASE_URL}/competitions/${competitionId}/player/${playerId}/stats`;
+  const response = await fetch(url, {
+    headers: {
+      Tenant: leagueHost,
+    },
+    next: {
+      revalidate: timesInSeconds.day,
+    },
+  });
+  const data = (await response.json()) as PlayerStatsResponse;
   return data;
 };
