@@ -3,7 +3,7 @@ import { fetchTenants } from "@/modules/data/requests";
 import RecentlyVisitedSection from "@/modules/recentlyVisited/RecentlyVisitedSection";
 
 const Home = async () => {
-  const tenants = await fetchTenants();
+  const tenants = fetchTenants();
   return (
     <main>
       <h1>League Table Tennis</h1>

@@ -1,21 +1,15 @@
 "use client";
 
+import { Results } from "@/app/_components/Results";
 import { Tenant } from "@/modules/data/types";
-import Link from "next/link";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 
 type Props = {
-  tenants: Tenant[];
+  tenants: Promise<Tenant[]>;
 };
 
 export const LeaguesSection = (props: Props) => {
   const [searchTerm, setSearchTerm] = useState("");
-
-  const matchingTenants = props.tenants.filter((tenant) =>
-    tenant.league.name
-      .split(" ")
-      .some((word) => word.toLowerCase().startsWith(searchTerm.toLowerCase())),
-  );
 
   return (
     <>
@@ -26,11 +20,9 @@ export const LeaguesSection = (props: Props) => {
         onChange={(e) => setSearchTerm(e.target.value)}
       />
       <ul>
-        {matchingTenants.map((tenant) => (
-          <li key={tenant.league.id}>
-            <Link href={`/leagues/${tenant.code}`}>{tenant.league.name}</Link>
-          </li>
-        ))}
+        <Suspense fallback={<div>Loading leagues...</div>}>
+          <Results searchTerm={searchTerm} tenants={props.tenants} />
+        </Suspense>
       </ul>
     </>
   );
